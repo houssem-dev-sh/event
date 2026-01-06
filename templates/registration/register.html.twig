@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+<div class="h-screen flex">
+    <!-- LEFT FORM -->
+    <div class="flex-1 flex flex-col justify-center px-6 lg:px-20">
+        <div class="mx-auto w-full max-w-sm">
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-6">
+                Create your account
+            </h2>
+
+            {{ form_start(registrationForm, {
+                attr: { class: 'space-y-6', method: 'POST' }
+            }) }}
+
+            {{ form_errors(registrationForm) }}
+
+            <!-- USERNAME -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">
+                    Username
+                </label>
+                {{ form_widget(registrationForm.username, {
+                    attr: {
+                        class: 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm'
+                    }
+                }) }}
+                {{ form_errors(registrationForm.username) }}
+            </div>
+
+            <!-- EMAIL -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">
+                    Email
+                </label>
+                {{ form_widget(registrationForm.email, {
+                    attr: {
+                        class: 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm'
+                    }
+                }) }}
+                {{ form_errors(registrationForm.email) }}
+            </div>
+
+            <!-- PASSWORD -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">
+                    Password
+                </label>
+                {{ form_widget(registrationForm.plainPassword, {
+                    attr: {
+                        class: 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm'
+                    }
+                }) }}
+                {{ form_errors(registrationForm.plainPassword) }}
+            </div>
+
+            <!-- AGREE TERMS -->
+            <div class="flex items-center">
+                {{ form_widget(registrationForm.agreeTerms) }}
+                <span class="ml-2 text-sm text-gray-700">
+                    I agree to the terms
+                </span>
+            </div>
+            {{ form_errors(registrationForm.agreeTerms) }}
+
+            <!-- CSRF TOKEN -->
+            {{ form_widget(registrationForm._token) }}
+
+            <!-- SUBMIT -->
+            <button
+                type="submit"
+                class="w-full py-2 px-4 rounded-md text-white bg-indigo-600 hover:bg-indigo-700"
+            >
+                Register
+            </button>
+
+            {{ form_end(registrationForm, { render_rest: false }) }}
+
+            <p class="mt-4 text-sm text-center text-gray-600">
+                Already have an account?
+                <a href="{{ path('app_login') }}"
+                   class="text-indigo-600 hover:text-indigo-500">
+                    Sign in
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="hidden lg:block relative w-0 flex-1">
+        <img
+            class="absolute inset-0 h-full w-full object-cover"
+            src="https://images.unsplash.com/photo-1505904267569-f02eaeb45a4c"
+            alt=""
+        />
+    </div>
+</div>
+{% endblock %}

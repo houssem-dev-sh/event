@@ -1,0 +1,36 @@
+{% extends 'dashboard/base.html.twig' %}
+
+{% block title %}User Details{% endblock %}
+
+{% block body %}
+<div class="max-w-4xl mx-auto p-6 bg-white rounded shadow mt-6">
+    <h1 class="text-2xl font-bold mb-4 text-indigo-700">User Details</h1>
+
+    <div class="grid grid-cols-2 gap-4 mb-6">
+        <div class="font-semibold text-gray-700">ID:</div>
+        <div class="text-gray-900">{{ user.id }}</div>
+
+        <div class="font-semibold text-gray-700">Username:</div>
+        <div class="text-gray-900">{{ user.username }}</div>
+
+        <div class="font-semibold text-gray-700">Email:</div>
+        <div class="text-gray-900">{{ user.email }}</div>
+
+        <div class="font-semibold text-gray-700">Password:</div>
+        <div class="text-gray-900">********</div> {# Never show raw password #}
+        
+        <div class="font-semibold text-gray-700">Role:</div>
+        <div class="text-gray-900">{{ user.role.name }}</div>
+    </div>
+
+    <div class="flex space-x-4">
+        <a href="{{ path('app_user_index') }}"
+           class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded text-gray-800 font-medium">Back to list</a>
+
+        <a href="{{ path('app_user_edit', {'id': user.id}) }}"
+           class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded font-medium">Edit</a>
+
+        {{ include('user/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}
